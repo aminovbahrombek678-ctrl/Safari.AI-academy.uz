@@ -32,8 +32,8 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.15), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -50,7 +50,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6, 11, 25, 0.85);
+      background: rgba(6, 11, 25, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -73,43 +73,15 @@
       font-size: 20px;
     }
 
-    .brand-logo-box {
-      position: relative;
+    .brand-logo {
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--accent);
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
-      display: block;
-    }
-
-    .brand-s-badge {
-      position: absolute;
-      right: -2px;
-      bottom: -2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      background: #0b1630;
+      flex-shrink: 0;
     }
 
     .brand-text span {
@@ -150,7 +122,7 @@
     .hero {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 72px 5% 52px;
+      padding: 68px 5% 48px;
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
       gap: 36px;
@@ -222,9 +194,9 @@
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 14px 22px;
+      padding: 13px 20px;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -244,7 +216,7 @@
     }
 
     .stat-box {
-      background: rgba(17, 28, 56, 0.75);
+      background: rgba(17, 28, 56, 0.8);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
@@ -262,18 +234,17 @@
     }
 
     .hero-card {
-      background: linear-gradient(160deg, rgba(22, 36, 71, 0.92), rgba(13, 21, 43, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: linear-gradient(160deg, rgba(22, 36, 71, 0.94), rgba(13, 21, 43, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 24px;
-      padding: 26px;
+      padding: 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
 
-    .hero-mascot-wrap {
-      position: relative;
-      width: 144px;
-      height: 144px;
+    .hero-robot-ring {
+      width: 156px;
+      height: 156px;
       margin: 0 auto 18px;
       border-radius: 50%;
       padding: 4px;
@@ -281,7 +252,7 @@
       box-shadow: 0 0 36px rgba(56, 189, 248, 0.35);
     }
 
-    .hero-mascot-wrap img {
+    .hero-robot-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
@@ -290,25 +261,8 @@
       background: #091226;
     }
 
-    .hero-s-tag {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 3px solid var(--card);
-    }
-
     .hero-card h3 {
-      font-size: 20px;
+      font-size: 21px;
       margin-bottom: 8px;
     }
 
@@ -339,13 +293,13 @@
     .section {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 64px 5%;
+      padding: 60px 5%;
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 42px;
+      max-width: 700px;
+      margin: 0 auto 40px;
     }
 
     .section-header h2 {
@@ -359,6 +313,69 @@
       font-size: 16px;
     }
 
+    /* Visual Learning Cards (Nimalarni o'rganish rasm/vizual kartalari) */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .visual-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .visual-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .visual-banner {
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #0369a1, #1d4ed8); }
+    .banner-2 { background: linear-gradient(135deg, #6d28d9, #2563eb); }
+    .banner-3 { background: linear-gradient(135deg, #c2410c, #eab308); }
+    .banner-4 { background: linear-gradient(135deg, #0f766e, #0284c7); }
+
+    .visual-icon-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(6, 11, 25, 0.45);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .visual-body {
+      padding: 18px;
+    }
+
+    .visual-body h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .visual-body p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Departments Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -577,7 +594,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: rgba(6, 11, 25, 0.9);
+      background: rgba(6, 11, 25, 0.92);
       padding: 28px 5%;
       margin-top: 40px;
     }
@@ -594,28 +611,39 @@
       font-size: 14px;
     }
 
-    /* Floating AI Assistant */
+    /* Floating AI Assistant with User Logo */
     .ai-fab {
       position: fixed;
       right: 22px;
       bottom: 22px;
       z-index: 150;
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
+      padding: 0;
       border: 2px solid var(--accent);
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: 800;
+      background: #091226;
+      overflow: hidden;
       cursor: pointer;
       box-shadow: 0 12px 28px rgba(2, 132, 199, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .ai-fab:hover {
+      transform: scale(1.06);
+    }
+
+    .ai-fab img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .ai-panel {
       position: fixed;
       right: 22px;
-      bottom: 92px;
+      bottom: 96px;
       z-index: 150;
       width: min(360px, calc(100vw - 32px));
       background: var(--card);
@@ -647,8 +675,8 @@
     }
 
     .ai-head-left img {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--accent);
@@ -658,7 +686,7 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 20px;
+      font-size: 22px;
       cursor: pointer;
     }
 
@@ -720,10 +748,17 @@
       cursor: pointer;
     }
 
+    @media (max-width: 1024px) {
+      .visual-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 860px) {
       .hero,
       .grid-2,
-      .quiz-options {
+      .quiz-options,
+      .visual-grid {
         grid-template-columns: 1fr;
       }
 
@@ -742,15 +777,13 @@
   <header>
     <div class="nav-wrap">
       <a href="#top" class="brand-link" aria-label="Safari AI Academy">
-        <span class="brand-logo-box">
-          <img src="logo.jpg" alt="Safari AI Academy logotipi" onerror="this.style.display='none'" />
-          <span class="brand-s-badge">S</span>
-        </span>
+        <img src="logo.jpg" alt="Safari AI Academy logotipi" class="brand-logo" />
         <span class="brand-text">Safari <span>AI</span> Academy</span>
       </a>
 
       <nav>
-        <a href="#yonalishlar">Yo‘nalishlar</a>
+        <a href="#organish">Nimalarni o‘rganamiz</a>
+        <a href="#yonalishlar">Bo‘limlar</a>
         <a href="#test">Tezkor Test</a>
         <a href="#royxat" class="nav-cta">Ro‘yxatdan o‘tish</a>
       </nav>
@@ -760,15 +793,15 @@
   <!-- Hero Section -->
   <section class="hero">
     <div>
-      <div class="badge">🚀 Sun’iy intellekt &amp; Telegram Bot Akademiyasi</div>
-      <h1>Kelajak kasblarini <span>AI va Telegram Botlar</span> bilan o‘rganing</h1>
+      <div class="badge">🤖 Sun’iy intellekt &amp; Telegram Bot Akademiyasi</div>
+      <h1>Kelajak texnologiyalarini <span>AI va Botlar</span> bilan o‘rganing</h1>
       <p>
-        Safari AI Academy’da o‘quvchilar yoshiga va maqsadiga mos ikkita alohida guruhda amaliy
-        bilim oladi: sun’iy intellekt vositalari, prompt-injiniring va aqlli Telegram botlar yaratish.
+        Safari AI Academy’da o‘quvchilar sun’iy intellekt vositalari, prompt-injiniring va
+        aqlli Telegram botlarni amaliy loyihalar orqali bosqichma-bosqich o‘rganadi.
       </p>
       <div class="hero-actions">
         <a href="#royxat" class="btn-primary">Guruhga yozilish</a>
-        <a href="#test" class="btn-secondary">Qaysi guruh mos?</a>
+        <a href="#organish" class="btn-secondary">Nimalarni o‘rganamiz?</a>
       </div>
       <div class="hero-stats">
         <div class="stat-box">
@@ -776,31 +809,80 @@
           <span>Bolalar bo‘limi</span>
         </div>
         <div class="stat-box">
-          <strong>18+ / Cheklovsiz</strong>
+          <strong>Cheklovsiz</strong>
           <span>Kattalar bo‘limi</span>
         </div>
         <div class="stat-box">
           <strong>100% Amaliy</strong>
-          <span>Real bot va AI loyihalar</span>
+          <span>Real AI &amp; Bot loyihalar</span>
         </div>
       </div>
     </div>
 
     <div class="hero-card">
-      <div class="hero-mascot-wrap">
-        <img src="logo.jpg" alt="Safari AI Robot" onerror="this.style.display='none'" />
-        <span class="hero-s-tag">S</span>
+      <div class="hero-robot-ring">
+        <img src="logo.jpg" alt="Safari AI Robot Logotipi" />
       </div>
-      <h3>Safari AI Robot &amp; Mentorlik</h3>
+      <h3>Safari AI Academy</h3>
       <p>
-        Har bir o‘quvchi o‘z darajasiga qarab AI yordamchilar, avtomatlashtirish va Telegram
-        botlarni bosqichma-bosqich qurishni o‘rganadi.
+        Sun’iy intellekt yordamchilar, aqlli botlar va avtomatlashtirilgan tizimlarni yaratish
+        bo‘yicha zamonaviy o‘quv akademiyasi.
       </p>
       <div class="feature-pills">
-        <span class="pill">Telegram Bot API</span>
-        <span class="pill">AI Asistentlar</span>
-        <span class="pill">Prompt &amp; Logika</span>
+        <span class="pill">AI Yordamchilar</span>
+        <span class="pill">Telegram Botlar</span>
+        <span class="pill">Amaliy Loyihalar</span>
       </div>
+    </div>
+  </section>
+
+  <!-- What You Will Learn (Visual Cards) -->
+  <section id="organish" class="section">
+    <div class="section-header">
+      <h2>Darslarda nimalarni o‘rganasiz?</h2>
+      <p>Har bir yo‘nalish aniq amaliy ko‘nikmalar va tayyor loyihalar bilan mustahkamlanadi.</p>
+    </div>
+
+    <div class="visual-grid">
+      <article class="visual-card">
+        <div class="visual-banner banner-1">
+          <div class="visual-icon-badge">🧠</div>
+        </div>
+        <div class="visual-body">
+          <h3>Sun’iy intellekt va Prompt</h3>
+          <p>AI modellarga aniq va kuchli buyruq berish, matn, g‘oya va tahlillar bilan ishlash.</p>
+        </div>
+      </article>
+
+      <article class="visual-card">
+        <div class="visual-banner banner-2">
+          <div class="visual-icon-badge">🤖</div>
+        </div>
+        <div class="visual-body">
+          <h3>Telegram Bot yaratish</h3>
+          <p>Tugmali menyular, so‘rovnomalar, buyurtma qabul qilish va foydalanuvchi oqimlari.</p>
+        </div>
+      </article>
+
+      <article class="visual-card">
+        <div class="visual-banner banner-3">
+          <div class="visual-icon-badge">⚡</div>
+        </div>
+        <div class="visual-body">
+          <h3>Avtomatlashtirish</h3>
+          <p>Kundalik va biznes jarayonlarini botlar hamda AI yordamida tezlashtirish.</p>
+        </div>
+      </article>
+
+      <article class="visual-card">
+        <div class="visual-banner banner-4">
+          <div class="visual-icon-badge">🚀</div>
+        </div>
+        <div class="visual-body">
+          <h3>Tayyor loyihalar</h3>
+          <p>Kurs davomida o‘z shaxsiy botingiz va real amaliy loyihalaringizni ishga tushirasiz.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -808,7 +890,7 @@
   <section id="yonalishlar" class="section">
     <div class="section-header">
       <h2>O‘quv bo‘limlari</h2>
-      <p>Yosh toifasi va o‘rganish sur’atiga qarab ikkita alohida yo‘nalish tashkil etilgan.</p>
+      <p>Yosh toifasi va o‘rganish maqsadiga qarab ikkita alohida bo‘lim mavjud.</p>
     </div>
 
     <div class="grid-2">
@@ -816,30 +898,30 @@
         <span class="dept-tag tag-kids">Bolalar bo‘limi • 7–17 yosh</span>
         <h3>Bolalar uchun AI va Botlar</h3>
         <p>
-          Maktab o‘quvchilari uchun tushunarli, qiziqarli va xavfsiz muhitda mantiqiy fikrlash,
-          AI rasmlar/matnlar bilan ishlash va o‘yin-botlar yaratish.
+          7 yoshdan 17 yoshgacha bo‘lgan o‘quvchilar uchun tushunarli, qiziqarli va xavfsiz
+          tarzda mantiq, AI vositalari va Telegram bot yasash darslari.
         </p>
         <ul class="dept-list">
-          <li>Yosh chegarasi: faqat 7 yoshdan 17 yoshgacha</li>
-          <li>Oddiy va qiziqarli loyihalar orqali o‘rganish</li>
-          <li>O‘zining ilk Telegram botini ishga tushirish</li>
+          <li>Yosh chegarasi: faqat 7 dan 17 yoshgacha</li>
+          <li>Qiziqarli botlar va ijodiy AI mashg‘ulotlar</li>
+          <li>Bosqichma-bosqich mentorlik yordami</li>
         </ul>
-        <a href="#royxat" onclick="selectDepartment('kids')" class="btn-secondary">Bolalar guruhiga o‘tish</a>
+        <a href="#royxat" onclick="selectDepartment('kids')" class="btn-secondary">Bolalar bo‘limiga yozilish</a>
       </article>
 
       <article class="dept-card">
         <span class="dept-tag tag-adults">Kattalar bo‘limi • Yosh cheklovisiz</span>
-        <h3>Kattalar uchun AI va Avtomatlashtirish</h3>
+        <h3>Kattalar uchun AI va Botlar</h3>
         <p>
-          Biznes, frilans, o‘qish va kundalik vazifalarni tezlashtirish uchun sun’iy intellekt
-          hamda buyurtma/xizmat ko‘rsatuvchi Telegram botlar ishlab chiqish.
+          Yosh cheklovisiz barcha xohlovchilar uchun amaliy Telegram botlar, AI yordamchilar va
+          avtomatlashtirish loyihalarini qurish bo‘limi.
         </p>
         <ul class="dept-list">
-          <li>Yosh chegarasi yo‘q (talabalar, mutaxassislar, tadbirkorlar)</li>
-          <li>Amaliy botlar, formalar va AI ish oqimlari</li>
-          <li>Portfolioga tayyor real loyihalar</li>
+          <li>Yosh bo‘yicha cheklov yo‘q</li>
+          <li>Amaliy loyihalar, botlar va AI ish oqimlari</li>
+          <li>Real natija va portfolioga tayyor ishlar</li>
         </ul>
-        <a href="#royxat" onclick="selectDepartment('adults')" class="btn-secondary">Kattalar guruhiga o‘tish</a>
+        <a href="#royxat" onclick="selectDepartment('adults')" class="btn-secondary">Kattalar bo‘limiga yozilish</a>
       </article>
     </div>
   </section>
@@ -848,23 +930,23 @@
   <section id="test" class="section">
     <div class="section-header">
       <h2>Tezkor yo‘nalish testi</h2>
-      <p>Maqsadingizni tanlang — sizga mos bo‘limni bir zumda tavsiya qilamiz.</p>
+      <p>Variantni tanlang — sizga mos bo‘limni bir zumda ko‘rsatamiz.</p>
     </div>
 
     <div class="quiz-box">
-      <strong>Sizni ko‘proq qaysi maqsad qiziqtiradi?</strong>
+      <strong>Qaysi variant sizga yaqinroq?</strong>
       <div class="quiz-options">
         <button type="button" class="quiz-btn" onclick="pickQuiz(this, 'kids')">
-          7–17 yoshdaman, qiziqarli bot va AI o‘rganmoqchiman
+          7–17 yoshdaman, qiziqarli AI va bot yasashni o‘rganaman
         </button>
         <button type="button" class="quiz-btn" onclick="pickQuiz(this, 'adults')">
-          Ish, biznes yoki loyiha uchun AI va bot qurmoqchiman
+          Loyiha, ish yoki biznes uchun bot va AI o‘rganaman
         </button>
         <button type="button" class="quiz-btn" onclick="pickQuiz(this, 'kids')">
-          Farzandim uchun foydali IT va AI muhiti izlayapman
+          7–17 yoshli farzandim uchun foydali IT kurs izlayapman
         </button>
         <button type="button" class="quiz-btn" onclick="pickQuiz(this, 'adults')">
-          Frilans yoki yangi kasb sifatida bot yasashni o‘rganaman
+          Amaliy botlar yasash va avtomatlashtirishni o‘rganaman
         </button>
       </div>
       <div id="quizResult" class="quiz-result"></div>
@@ -875,7 +957,7 @@
   <section id="royxat" class="section">
     <div class="section-header">
       <h2>Guruhga ro‘yxatdan o‘tish</h2>
-      <p>Ma’lumotlarni qoldiring — arizangiz to‘g‘ridan-to‘g‘ri shaxsiy Telegram’ingizga keladi.</p>
+      <p>Ma’lumotlaringizni qoldiring — ariza yuborilganda Telegram lichkangizga keladi.</p>
     </div>
 
     <div class="form-card">
@@ -927,12 +1009,12 @@
         </div>
 
         <div class="form-group">
-          <label for="contactInput">Telegram @username yoki telefon raqam</label>
+          <label for="phoneInput">Telefon raqamingiz</label>
           <input
-            type="text"
-            id="contactInput"
-            name="contact"
-            placeholder="Masalan: @username yoki +998 90 123 45 67"
+            type="tel"
+            id="phoneInput"
+            name="phone"
+            placeholder="Masalan: +998 90 123 45 67"
             required
           />
         </div>
@@ -950,28 +1032,25 @@
   <footer>
     <div class="footer-wrap">
       <a href="#top" class="brand-link">
-        <span class="brand-logo-box" style="width: 34px; height: 34px;">
-          <img src="logo.jpg" alt="Safari AI Academy" onerror="this.style.display='none'" />
-          <span class="brand-s-badge" style="width: 15px; height: 15px; font-size: 9px;">S</span>
-        </span>
+        <img src="logo.jpg" alt="Safari AI Academy" class="brand-logo" style="width: 36px; height: 36px;" />
         <span class="brand-text" style="font-size: 16px;">Safari <span>AI</span> Academy</span>
       </a>
       <div>© 2026 Safari AI Academy — Barcha huquqlar himoyalangan.</div>
     </div>
   </footer>
 
-  <!-- Floating AI Assistant -->
+  <!-- Floating AI Assistant Button & Panel with User Logo -->
   <button type="button" class="ai-fab" id="aiToggle" aria-label="AI Yordamchini ochish">
-    S
+    <img src="logo.jpg" alt="Safari AI Yordamchi" />
   </button>
 
   <div class="ai-panel" id="aiPanel" aria-label="Safari AI Yordamchi">
     <div class="ai-head">
       <div class="ai-head-left">
-        <img src="logo.jpg" alt="AI Yordamchi" onerror="this.style.display='none'" />
+        <img src="logo.jpg" alt="Safari AI Yordamchi" />
         <div>
           <strong style="font-size: 14px; display: block;">Safari AI Yordamchi</strong>
-          <span style="font-size: 11px; color: #38bdf8;">Onlayn • Bolalar va Kattalar</span>
+          <span style="font-size: 11px; color: #38bdf8;">Onlayn • Savol-javob</span>
         </div>
       </div>
       <button type="button" class="ai-close" id="aiClose" aria-label="Yopish">×</button>
@@ -979,7 +1058,7 @@
 
     <div class="ai-messages" id="aiMessages">
       <div class="ai-msg bot">
-        Salom! Men Safari AI yordamchisiman. Kurslar, yosh talablari yoki ro‘yxatdan o‘tish bo‘yicha savol bera olasiz.
+        Salom! Men Safari AI yordamchisiman. Kurslar, bo‘limlar yoki ro‘yxatdan o‘tish bo‘yicha savol bering.
       </div>
     </div>
 
@@ -991,10 +1070,10 @@
 
   <script>
     // =========================================================================
-    // SHAXSIY LICHKAGA KELISHI UCHUN:
+    // ARIZALAR SIZNING TELEGRAM LICHKANGIZGA KELISHI UCHUN:
     // 1) @BotFather orqali bot ochib, TOKEN ni qo'ying.
     // 2) O'zingizning shaxsiy Telegram Chat ID raqamingizni qo'ying.
-    // 3) Botga kirib /start bosing.
+    // 3) Botga kirib /start bosing — shundan keyin arizalar lichkangizga tushadi.
     // =========================================================================
     const TELEGRAM_BOT_TOKEN = "BU_YERGA_BOT_TOKEN_YOZ";
     const TELEGRAM_CHAT_ID = "BU_YERGA_SHAXSIY_CHAT_ID_YOZ";
@@ -1043,10 +1122,10 @@
       box.style.display = "block";
       if (dept === "kids") {
         box.innerHTML =
-          "Sizga <strong>Bolalar bo‘limi (7–17 yosh)</strong> mos keladi. Forma avtomatik ravishda shu bo‘limga sozlandi — <a href='#royxat' style='color:#38bdf8;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
+          "Sizga <strong>Bolalar bo‘limi (7–17 yosh)</strong> mos keladi. Forma shu bo‘limga sozlandi — <a href='#royxat' style='color:#38bdf8;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
       } else {
         box.innerHTML =
-          "Sizga <strong>Kattalar bo‘limi</strong> mos keladi. Forma avtomatik ravishda shu bo‘limga sozlandi — <a href='#royxat' style='color:#fdba74;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
+          "Sizga <strong>Kattalar bo‘limi</strong> mos keladi. Forma shu bo‘limga sozlandi — <a href='#royxat' style='color:#fdba74;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
       }
     }
 
@@ -1061,7 +1140,7 @@
 
       const fullName = document.getElementById("fullName").value.trim();
       const ageVal = Number(ageInput.value);
-      const contact = document.getElementById("contactInput").value.trim();
+      const phone = document.getElementById("phoneInput").value.trim();
 
       if (!fullName) {
         showStatus("error", "Iltimos, ism va familiyangizni kiriting.");
@@ -1078,8 +1157,8 @@
         return;
       }
 
-      if (!contact) {
-        showStatus("error", "Iltimos, Telegram username yoki telefon raqamingizni yozing.");
+      if (!phone) {
+        showStatus("error", "Iltimos, telefon raqamingizni kiriting.");
         return;
       }
 
@@ -1102,7 +1181,7 @@
         `📌 <b>Bo‘lim:</b> ${escapeHtml(deptTitle)}`,
         `👤 <b>Ism-familiya:</b> ${escapeHtml(fullName)}`,
         `🎂 <b>Yosh:</b> ${ageVal}`,
-        `📩 <b>Aloqa:</b> ${escapeHtml(contact)}`
+        `📞 <b>Telefon:</b> ${escapeHtml(phone)}`
       ].join("\n");
 
       submitBtn.disabled = true;
@@ -1126,7 +1205,7 @@
 
         showStatus(
           "success",
-          "Arizangiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog‘lanamiz."
+          "Arizangiz yuborildi! Tez orada siz bilan bog‘lanamiz."
         );
         regForm.reset();
         selectDepartment(currentDept);
@@ -1178,13 +1257,13 @@
       if (text.includes("yosh") || text.includes("bola") || text.includes("7")) {
         return "Bolalar bo‘limi 7–17 yoshdagilar uchun, Kattalar bo‘limida esa yosh cheklovi yo‘q.";
       }
-      if (text.includes("bot") || text.includes("telegram") || text.includes("ai")) {
-        return "Darslarda sun’iy intellekt vositalari va amaliy Telegram botlar yaratish o‘rgatiladi.";
+      if (text.includes("bot") || text.includes("telegram") || text.includes("ai") || text.includes("o‘rgan")) {
+        return "Darslarda sun’iy intellekt vositalari, promptlar va amaliy Telegram botlar yaratish o‘rgatiladi.";
       }
       if (text.includes("yozil") || text.includes("ro‘yxat") || text.includes("royxat") || text.includes("ariza")) {
-        return "Sahifadagi «Guruhga ro‘yxatdan o‘tish» bo‘limida ism-familiya, yosh va kontaktni qoldirib ariza yuborishingiz mumkin.";
+        return "Sahifadagi «Guruhga ro‘yxatdan o‘tish» bo‘limida ism-familiya, yosh va telefon raqamingizni kiritib ariza yuborishingiz mumkin.";
       }
-      return "Safari AI Academy’da Bolalar (7–17 yosh) va Kattalar bo‘limlari mavjud. Ro‘yxatdan o‘tish formasi orqali darhol ariza qoldirishingiz mumkin.";
+      return "Safari AI Academy’da Bolalar (7–17 yosh) va Kattalar bo‘limlari mavjud. Ro‘yxatdan o‘tish formasi orqali darhol ariza yuborishingiz mumkin.";
     }
 
     aiForm.addEventListener("submit", (e) => {
