@@ -71,7 +71,6 @@
       gap: 12px;
       font-weight: 800;
       font-size: 20px;
-      letter-spacing: 0.2px;
     }
 
     .brand-logo-box {
@@ -111,7 +110,6 @@
       align-items: center;
       justify-content: center;
       border: 2px solid var(--bg);
-      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.55);
     }
 
     .brand-text span {
@@ -142,12 +140,10 @@
       padding: 9px 18px;
       border-radius: 10px;
       font-weight: 700 !important;
-      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .nav-cta:hover {
       background: #ea580c;
-      transform: translateY(-1px);
     }
 
     /* Hero */
@@ -212,7 +208,7 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(249, 115, 22, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -220,7 +216,6 @@
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.38);
     }
 
     .btn-secondary {
@@ -232,7 +227,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -267,7 +261,6 @@
       color: var(--muted);
     }
 
-    /* Hero Showcase Card */
     .hero-card {
       background: linear-gradient(160deg, rgba(22, 36, 71, 0.92), rgba(13, 21, 43, 0.96));
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -366,7 +359,6 @@
       font-size: 16px;
     }
 
-    /* Departments Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -432,7 +424,7 @@
       margin-right: 6px;
     }
 
-    /* Quick Test / Quiz */
+    /* Quick Test */
     .quiz-box {
       background: linear-gradient(145deg, var(--card), var(--bg-soft));
       border: 1px solid var(--border);
@@ -542,7 +534,6 @@
       color: var(--text);
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-group input:focus {
@@ -619,11 +610,6 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 12px 28px rgba(2, 132, 199, 0.45);
-      transition: transform 0.2s ease;
-    }
-
-    .ai-fab:hover {
-      transform: scale(1.06);
     }
 
     .ai-panel {
@@ -889,7 +875,7 @@
   <section id="royxat" class="section">
     <div class="section-header">
       <h2>Guruhga ro‘yxatdan o‘tish</h2>
-      <p>Ma’lumotlarni qoldiring — arizangiz to‘g‘ridan-to‘g‘ri Telegram’ga yuboriladi.</p>
+      <p>Ma’lumotlarni qoldiring — arizangiz to‘g‘ridan-to‘g‘ri shaxsiy Telegram’ingizga keladi.</p>
     </div>
 
     <div class="form-card">
@@ -946,7 +932,7 @@
             type="text"
             id="contactInput"
             name="contact"
-            placeholder="Masalan: @Safari_ai_academy yoki +998 90 123 45 67"
+            placeholder="Masalan: @username yoki +998 90 123 45 67"
             required
           />
         </div>
@@ -970,7 +956,6 @@
         </span>
         <span class="brand-text" style="font-size: 16px;">Safari <span>AI</span> Academy</span>
       </a>
-      <div>Telegram: <strong>@Safari_ai_academy</strong></div>
       <div>© 2026 Safari AI Academy — Barcha huquqlar himoyalangan.</div>
     </div>
   </footer>
@@ -1006,13 +991,13 @@
 
   <script>
     // =========================================================================
-    // TELEGRAM SOZLAMALARI:
-    // 1) @BotFather orqali bot yaratib, TOKEN ni qo'ying.
-    // 2) Shaxsiy Telegram Chat ID (yoki qabul qiluvchi chat ID) ni qo'ying.
+    // SHAXSIY LICHKAGA KELISHI UCHUN:
+    // 1) @BotFather orqali bot ochib, TOKEN ni qo'ying.
+    // 2) O'zingizning shaxsiy Telegram Chat ID raqamingizni qo'ying.
     // 3) Botga kirib /start bosing.
     // =========================================================================
     const TELEGRAM_BOT_TOKEN = "BU_YERGA_BOT_TOKEN_YOZ";
-    const TELEGRAM_CHAT_ID = "BU_YERGA_CHAT_ID_YOZ";
+    const TELEGRAM_CHAT_ID = "BU_YERGA_SHAXSIY_CHAT_ID_YOZ";
 
     let currentDept = "kids";
 
@@ -1104,7 +1089,7 @@
       ) {
         showStatus(
           "error",
-          "Kod ichida TELEGRAM_BOT_TOKEN va TELEGRAM_CHAT_ID hali kiritilmagan. Ularni kiritib qayta urinib ko‘ring."
+          "Kodda TELEGRAM_BOT_TOKEN va TELEGRAM_CHAT_ID hali kiritilmagan."
         );
         return;
       }
@@ -1148,7 +1133,7 @@
       } catch (err) {
         showStatus(
           "error",
-          "Arizani yuborishda xatolik yuz berdi. Bot tokeni, Chat ID va /start bosilganini tekshiring."
+          "Yuborishda xatolik bo‘ldi. Bot tokeni, shaxsiy Chat ID va botga /start bosilganini tekshiring."
         );
       } finally {
         submitBtn.disabled = false;
