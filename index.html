@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safari AI Academy — Sun’iy intellekt va Telegram bot</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; }
+    .logo span { color: #f97316; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 22px; font-weight: 500; }
+    nav a:hover { color: #38bdf8; }
+    .hero { padding: 70px 8% 50px; text-align: center; max-width: 900px; margin: auto; }
+    .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: 40px; margin-bottom: 16px; line-height: 1.2; }
+    .hero p { color: #94a3b8; font-size: 18px; margin-bottom: 28px; }
+    .btn { background: #f97316; color: #fff; border: none; padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #ea580c; }
+    .section { padding: 50px 8%; max-width: 1100px; margin: auto; }
+    .section h2 { font-size: 28px; margin-bottom: 24px; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; }
+    .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 20px; }
+    .card p { color: #cbd5e1; font-size: 15px; }
+    .form-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px; max-width: 520px; margin: auto; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-weight: 700; cursor: pointer; text-align: center; }
+    .tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; color: #cbd5e1; }
+    input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; margin-bottom: 16px; font-size: 15px; }
+    .msg { margin-top: 14px; padding: 12px; border-radius: 10px; display: none; font-size: 14px; }
+    .msg.ok { background: rgba(34,197,94,0.18); color: #86efac; display: block; }
+    .msg.err { background: rgba(239,68,68,0.18); color: #fca5a5; display: block; }
+    .quiz-q { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .quiz-q p { font-weight: 700; margin-bottom: 12px; }
+    .opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; cursor: pointer; }
+    .opt:hover { border-color: #38bdf8; }
+    .opt.correct { background: rgba(34,197,94,0.25); border-color: #22c55e; }
+    .opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
+    footer { text-align: center; padding: 30px; color: #64748b; border-top: 1px solid #1e293b; margin-top: 50px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Safari <span>AI</span> Academy</div>
+  <nav>
+    <a href="#kurslar">Yo‘nalishlar</a>
+    <a href="#test">Tezkor Test</a>
+    <a href="#royxat">Ro‘yxatdan o‘tish</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="badge">Faqat Sun’iy Intellekt va Telegram Bot yaratish</div>
+  <h1>Kelajak kasblarini noldan amaliy o‘rganing</h1>
+  <p>Bolalar (7–17 yosh) va Kattalar uchun alohida guruhlar. Murakkab nazariyasiz — to‘g‘ridan-to‘g‘ri AI vositalari va ishlaydigan Telegram botlar yaratish.</p>
+  <a href="#royxat" class="btn">Guruhga yozilish</a>
+</section>
+
+<section class="section" id="kurslar">
+  <h2>O‘quv yo‘nalishlari</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Sun’iy intellekt (AI) amaliyoti</h3>
+      <p>ChatGPT, Gemini va rasm/video yaratuvchi neyrotarmoqlar bilan professional ishlash, to‘g‘ri prompt yozish va vazifalarni avtomatlashtirish.</p>
+    </div>
+    <div class="card">
+      <h3>2. Telegram Bot yaratish</h3>
+      <p>@BotFather dan boshlab, buyurtma qabul qiluvchi, test o‘tkazuvchi va AI ga ulangan aqlli Telegram botlarni noldan ishga tushirish.</p>
+    </div>
+    <div class="card">
+      <h3>3. Yoshga mos alohida tizim</h3>
+      <p>7–17 yoshli o‘quvchilar uchun sodda va qiziqarli topshiriqlar, kattalar uchun esa biznes va daromadga yo‘naltirilgan loyihalar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="test">
+  <h2>Bilimingizni sinab ko‘ring (Tezkor test)</h2>
+  <div style="max-width: 680px; margin: auto;">
+    <div class="quiz-q">
+      <p>1. Sun’iy intellektga aniq vazifa berish uchun yoziladigan ko‘rsatma nima deyiladi?</p>
+      <button class="opt" onclick="check(this, false)">A) Virus</button>
+      <button class="opt" onclick="check(this, true)">B) Prompt</button>
+      <button class="opt" onclick="check(this, false)">C) Server</button>
+    </div>
+    <div class="quiz-q">
+      <p>2. Telegram’da yangi bot ochish uchun qaysi rasmiy botga yoziladi?</p>
+      <button class="opt" onclick="check(this, true)">A) @BotFather</button>
+      <button class="opt" onclick="check(this, false)">B) @SpamBot</button>
+      <button class="opt" onclick="check(this, false)">C) @Wallet</button>
+    </div>
+    <div class="quiz-q">
+      <p>3. Yangi bot yaratish buyrug‘i qaysi?</p>
+      <button class="opt" onclick="check(this, false)">A) /stop</button>
+      <button class="opt" onclick="check(this, true)">B) /newbot</button>
+      <button class="opt" onclick="check(this, false)">C) /help</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="royxat">
+  <h2>Guruhga ro‘yxatdan o‘tish</h2>
+  <div class="form-box">
+    <div class="tabs">
+      <div class="tab active" id="tab-kids" onclick="selectGroup('kids')">Bolalar (7–17 yosh)</div>
+      <div class="tab" id="tab-adults" onclick="selectGroup('adults')">Kattalar guruhi</div>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <label>Ism va familiyangiz</label>
+      <input type="text" id="fullname" placeholder="Masalan: Sardor Karimov" required />
+
+      <div id="age-wrap">
+        <label>O‘quvchi yoshi (7 dan 17 gacha)</label>
+        <input type="number" id="age" min="7" max="17" placeholder="Masalan: 13" />
+      </div>
+
+      <label>Telegram username yoki telefon raqam</label>
+      <input type="text" id="contact" placeholder="@username yoki +998 90 123 45 67" required />
+
+      <button type="submit" class="btn" style="width: 100%;">Ariza yuborish</button>
+      <div id="status-msg" class="msg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 Safari AI Academy — Barcha huquqlar himoyalangan.</footer>
+
+<script>
+  let group = 'kids';
+
+  function selectGroup(type) {
+    group = type;
+    document.getElementById('tab-kids').classList.toggle('active', type === 'kids');
+    document.getElementById('tab-adults').classList.toggle('active', type === 'adults');
+    document.getElementById('age-wrap').style.display = type === 'kids' ? 'block' : 'none';
+  }
+
+  function check(btn, isCorrect) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.opt').forEach(b => b.disabled = true);
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('fullname').value.trim();
+    const age = parseInt(document.getElementById('age').value, 10);
+    const contact = document.getElementById('contact').value.trim();
+    const msg = document.getElementById('status-msg');
+
+    if (group === 'kids' && (!age || age < 7 || age > 17)) {
+      msg.className = 'msg err';
+      msg.textContent = 'Bolalar guruhi uchun yosh 7 dan 17 gacha bo‘lishi kerak!';
+      return;
+    }
+
+    msg.className = 'msg ok';
+    msg.textContent = `Rahmat, ${name}! Siz ${group === 'kids' ? 'Bolalar (' + age + ' yosh)' : 'Kattalar'} guruhiga yozildingiz. Tez orada ${contact} orqali bog‘lanamiz.`;
+  }
+</script>
+</body>
+</html>
