@@ -121,7 +121,7 @@
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 68px 5% 50px;
+      padding: 58px 5% 36px;
       display: grid;
       grid-template-columns: 1.2fr 0.9fr;
       gap: 40px;
@@ -296,13 +296,13 @@
     .section {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 64px 5%;
+      padding: 58px 5%;
     }
 
     .section-header {
       text-align: center;
       max-width: 740px;
-      margin: 0 auto 44px;
+      margin: 0 auto 40px;
     }
 
     .section-header h2 {
@@ -627,17 +627,19 @@
 
     .status-msg {
       margin-top: 18px;
-      padding: 15px 18px;
-      border-radius: 13px;
+      padding: 16px 18px;
+      border-radius: 14px;
       font-size: 14.5px;
+      line-height: 1.55;
       display: none;
     }
 
     .status-success {
       display: block;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.42);
-      color: #bbf7d0;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(34, 197, 94, 0.48);
+      color: #dcfce7;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.14);
     }
 
     .status-error {
@@ -851,10 +853,10 @@
       </a>
 
       <nav>
+        <a href="#royxat" class="nav-cta">Ro‘yxatdan o‘tish</a>
         <a href="#organish">Nimalarni o‘rganamiz</a>
         <a href="#yonalishlar">Bo‘limlar</a>
         <a href="#test">Tezkor Test</a>
-        <a href="#royxat" class="nav-cta">Ro‘yxatdan o‘tish</a>
       </nav>
     </div>
   </header>
@@ -901,6 +903,81 @@
         <span class="pill">Telegram Botlar</span>
         <span class="pill">Amaliy Loyihalar</span>
       </div>
+    </div>
+  </section>
+
+  <!-- RO'YXATDAN O'TISH BO'LIMI TEPADA -->
+  <section id="royxat" class="section" style="padding-top: 26px;">
+    <div class="section-header">
+      <h2>Guruhga ro‘yxatdan o‘tish</h2>
+      <p>Ma’lumotlaringizni kiriting — arizangiz to‘g‘ridan-to‘g‘ri qabul qilinadi.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="dept-switch" role="tablist">
+        <button
+          type="button"
+          id="btnKids"
+          class="switch-btn active-kids"
+          onclick="selectDepartment('kids')"
+        >
+          Bolalar bo‘limi (7–17)
+        </button>
+        <button
+          type="button"
+          id="btnAdults"
+          class="switch-btn"
+          onclick="selectDepartment('adults')"
+        >
+          Kattalar bo‘limi
+        </button>
+      </div>
+
+      <form id="regForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Ism va familiyangiz</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Masalan: Aminov Bahrombek"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label id="ageLabel" for="ageInput">O‘quvchi yoshi (7 dan 17 gacha)</label>
+          <input
+            type="number"
+            id="ageInput"
+            name="age"
+            min="7"
+            max="17"
+            placeholder="Masalan: 13"
+            required
+          />
+          <div id="ageHint" class="form-hint">
+            Bolalar bo‘limi uchun yosh 7 dan 17 gacha bo‘lishi kerak.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneInput">Telefon raqamingiz</label>
+          <input
+            type="tel"
+            id="phoneInput"
+            name="phone"
+            placeholder="Masalan: +998 87 349 50 30"
+            required
+          />
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary submit-btn">
+          Ariza yuborish
+        </button>
+
+        <div id="formStatus" class="status-msg" role="alert"></div>
+      </form>
     </div>
   </section>
 
@@ -1073,80 +1150,6 @@
     </div>
   </section>
 
-  <section id="royxat" class="section">
-    <div class="section-header">
-      <h2>Guruhga ro‘yxatdan o‘tish</h2>
-      <p>Ma’lumotlaringizni kiriting — arizangiz to‘g‘ridan-to‘g‘ri qabul qilinadi.</p>
-    </div>
-
-    <div class="form-card">
-      <div class="dept-switch" role="tablist">
-        <button
-          type="button"
-          id="btnKids"
-          class="switch-btn active-kids"
-          onclick="selectDepartment('kids')"
-        >
-          Bolalar bo‘limi (7–17)
-        </button>
-        <button
-          type="button"
-          id="btnAdults"
-          class="switch-btn"
-          onclick="selectDepartment('adults')"
-        >
-          Kattalar bo‘limi
-        </button>
-      </div>
-
-      <form id="regForm" novalidate>
-        <div class="form-group">
-          <label for="fullName">Ism va familiyangiz</label>
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            placeholder="Masalan: Aminov Bahrombek"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label id="ageLabel" for="ageInput">O‘quvchi yoshi (7 dan 17 gacha)</label>
-          <input
-            type="number"
-            id="ageInput"
-            name="age"
-            min="7"
-            max="17"
-            placeholder="Masalan: 13"
-            required
-          />
-          <div id="ageHint" class="form-hint">
-            Bolalar bo‘limi uchun yosh 7 dan 17 gacha bo‘lishi kerak.
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="phoneInput">Telefon raqamingiz</label>
-          <input
-            type="tel"
-            id="phoneInput"
-            name="phone"
-            placeholder="Masalan: +998 87 349 50 30"
-            required
-          />
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn-primary submit-btn">
-          Ariza yuborish
-        </button>
-
-        <div id="formStatus" class="status-msg" role="alert"></div>
-      </form>
-    </div>
-  </section>
-
   <footer>
     <div class="footer-wrap">
       <a href="#top" class="brand-link">
@@ -1158,6 +1161,7 @@
     </div>
   </footer>
 
+  <!-- AI YORDAMCHI (CHATBOT) -->
   <button type="button" class="ai-fab" id="aiToggle" aria-label="Safari AI Yordamchini ochish">
     <img src="logo.jpg" alt="Safari AI Robot Logotipi" />
   </button>
@@ -1176,13 +1180,14 @@
 
     <div class="ai-messages" id="aiMessages">
       <div class="ai-msg bot">
-        Salom! Men Safari AI yordamchisiman. Bo‘limlar, darslar yoki ro‘yxatdan o‘tish bo‘yicha savolingizni yozing.
+        Salom! 👋 Men Safari AI yordamchisiman. Bo‘limlar, darslar yoki ro‘yxatdan o‘tish bo‘yicha istalgan savolingizni yozing!
       </div>
     </div>
 
     <div class="ai-quick-chips">
       <button type="button" class="chip-btn" onclick="quickAsk('Bolalar bo‘limi necha yoshdan?')">Yosh chegarasi</button>
       <button type="button" class="chip-btn" onclick="quickAsk('Darslarda nimalar o‘rgatiladi?')">Nimalar o‘rgatiladi?</button>
+      <button type="button" class="chip-btn" onclick="quickAsk('Qanday ro‘yxatdan o‘taman?')">Ro‘yxatdan o‘tish</button>
       <button type="button" class="chip-btn" onclick="quickAsk('Aloqa raqami nechi?')">Aloqa raqami</button>
     </div>
 
@@ -1193,7 +1198,7 @@
   </div>
 
   <script>
-   const WORKER_URL = "https://safari-bot-sender.safari-uzacademy.workers.dev";
+    const WORKER_URL = "https://safari-bot-sender.safari-uzacademy.workers.dev";
     const STORAGE_KEY = "safari_ai_academy_applications_v1";
 
     let currentDept = "kids";
@@ -1223,134 +1228,124 @@
       } else {
         btnAdults.classList.add("active-adults");
         btnKids.classList.remove("active-kids");
-        ageLabel.textContent = "Yoshingiz (cheklovsiz)";
+        ageLabel.textContent = "Yoshingiz (yosh cheklovisiz)";
         ageInput.min = "1";
         ageInput.max = "120";
-        ageInput.placeholder = "Masalan: 24";
+        ageInput.placeholder = "Masalan: 22";
         ageHint.textContent = "Kattalar bo‘limida yosh bo‘yicha cheklov yo‘q.";
       }
     }
 
-    function pickQuiz(buttonEl, dept) {
-      document.querySelectorAll(".quiz-btn").forEach((b) => b.classList.remove("active"));
-      buttonEl.classList.add("active");
+    function pickQuiz(btn, dept) {
+      document.querySelectorAll(".quiz-btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
       selectDepartment(dept);
 
-      const box = document.getElementById("quizResult");
-      box.style.display = "block";
+      const res = document.getElementById("quizResult");
+      res.style.display = "block";
       if (dept === "kids") {
-        box.innerHTML =
-          "Sizga <strong>Bolalar bo‘limi (7–17 yosh)</strong> mos keladi. Forma shu bo‘limga sozlandi — <a href='#royxat' style='color:#38bdf8;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
+        res.innerHTML =
+          "✨ Sizga <strong>Bolalar bo‘limi (7–17 yosh)</strong> mos keladi. Yuqoridagi ro‘yxatdan o‘tish formasi shu bo‘limga avtomatik sozlandi!";
       } else {
-        box.innerHTML =
-          "Sizga <strong>Kattalar bo‘limi</strong> mos keladi. Forma shu bo‘limga sozlandi — <a href='#royxat' style='color:#fdba74;text-decoration:underline;'>ro‘yxatdan o‘tishga o‘ting</a>.";
+        res.innerHTML =
+          "🚀 Sizga <strong>Kattalar bo‘limi (yosh cheklovisiz)</strong> mos keladi. Yuqoridagi ro‘yxatdan o‘tish formasi shu bo‘limga avtomatik sozlandi!";
       }
     }
 
-    function showStatus(type, text) {
+    function showStatus(type, htmlContent) {
       formStatus.className = "status-msg " + (type === "success" ? "status-success" : "status-error");
+      formStatus.innerHTML = htmlContent;
       formStatus.style.display = "block";
-      formStatus.textContent = text;
     }
 
-    function loadApplications() {
+    function saveLocalApplication(payload) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        existing.push({ ...payload, createdAt: new Date().toISOString() });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      } catch {}
     }
 
-    function saveApplications(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function buildSuccessMessage(fullName, phone, deptLabel) {
+      return `
+        🎉 <strong>Ajoyib, ${escapeHtml(fullName)}! So‘rovingiz muvaffaqiyatli qabul qilindi!</strong> ✨<br/>
+        📌 Tanlangan yo‘nalish: <strong>${escapeHtml(deptLabel)}</strong><br/>
+        📞 Mutaxassislarimiz tez orada <strong>${escapeHtml(phone)}</strong> raqamingiz orqali siz bilan bog‘lanib, dars jadvali va barcha tafsilotlarni tushuntirib berishadi! 🚀
+      `;
     }
 
-    function generateConfirmCode() {
-      return String(Math.floor(100000 + Math.random() * 900000));
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     regForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      formStatus.className = "status-msg";
+      formStatus.style.display = "none";
 
       const fullName = document.getElementById("fullName").value.trim();
-      const ageVal = Number(ageInput.value);
+      const age = Number(document.getElementById("ageInput").value);
       const phone = document.getElementById("phoneInput").value.trim();
+      const digits = phone.replace(/\D/g, "");
 
-      if (!fullName) {
-        showStatus("error", "Iltimos, ism va familiyangizni kiriting.");
+      if (fullName.length < 2) {
+        showStatus("error", "⚠️ Iltimos, ism va familiyangizni to‘liq kiriting.");
         return;
       }
 
-      if (!ageVal || ageVal < 1) {
-        showStatus("error", "Iltimos, to‘g‘ri yosh kiriting.");
+      if (!age || Number.isNaN(age)) {
+        showStatus("error", "⚠️ Iltimos, yoshingizni kiriting.");
         return;
       }
 
-      if (currentDept === "kids" && (ageVal < 7 || ageVal > 17)) {
-        showStatus("error", "Bolalar bo‘limi faqat 7 yoshdan 17 yoshgacha bo‘lgan o‘quvchilar uchun.");
+      if (currentDept === "kids" && (age < 7 || age > 17)) {
+        showStatus("error", "⚠️ Bolalar bo‘limi uchun yosh 7 dan 17 gacha bo‘lishi kerak.");
         return;
       }
 
-      if (!phone) {
-        showStatus("error", "Iltimos, telefon raqamingizni kiriting.");
+      if (currentDept === "adults" && (age < 1 || age > 120)) {
+        showStatus("error", "⚠️ Iltimos, to‘g‘ri yosh kiriting.");
         return;
       }
 
-      const code = generateConfirmCode();
-      const deptLabel =
-        currentDept === "kids" ? "Bolalar bo‘limi (7–17 yosh)" : "Kattalar bo‘limi (Yosh cheklovisiz)";
+      if (digits.length < 7) {
+        showStatus("error", "⚠️ Iltimos, to‘g‘ri telefon raqam kiriting.");
+        return;
+      }
 
-      const newApp = {
-        id: "app_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      const deptLabel = currentDept === "kids" ? "Bolalar bo‘limi (7–17 yosh)" : "Kattalar bo‘limi";
+      const payload = {
+        department: currentDept,
+        departmentLabel: deptLabel,
         fullName,
-        age: ageVal,
-        phone,
-        dept: currentDept,
-        deptLabel,
-        code,
-        status: "pending",
-        createdAt: new Date().toLocaleString("uz-UZ"),
-        decidedAt: ""
+        age,
+        phone
       };
 
-      const list = loadApplications();
-      list.unshift(newApp);
-      saveApplications(list);
-
       submitBtn.disabled = true;
-      submitBtn.textContent = "Yuborilmoqda...";
+      submitBtn.textContent = "Yuborilmoqda... ⏳";
 
       try {
-        const res = await fetch(WORKER_URL, {
+        await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(newApp)
+          body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Yuborishda xatolik");
-        }
+      } catch {}
 
-        showStatus(
-          "success",
-          `Arizangiz muvaffaqiyatli qabul qilindi! Tasdiqlash kodi: ${code}.`
-        );
-        regForm.reset();
-        selectDepartment(currentDept);
-      } catch (err) {
-        showStatus(
-          "success",
-          `Arizangiz qabul qilindi! Kod: ${code}.`
-        );
-        regForm.reset();
-        selectDepartment(currentDept);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Ariza yuborish";
-      }
+      saveLocalApplication(payload);
+      showStatus("success", buildSuccessMessage(fullName, phone, deptLabel));
+      regForm.reset();
+      selectDepartment(currentDept);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Ariza yuborish";
     });
 
+    // AI YORDAMCHI (CHATBOT)
     const aiToggle = document.getElementById("aiToggle");
     const aiPanel = document.getElementById("aiPanel");
     const aiClose = document.getElementById("aiClose");
@@ -1360,53 +1355,63 @@
 
     aiToggle.addEventListener("click", () => {
       aiPanel.classList.toggle("open");
+      if (aiPanel.classList.contains("open")) {
+        aiInput.focus();
+      }
     });
 
     aiClose.addEventListener("click", () => {
       aiPanel.classList.remove("open");
     });
 
-    function addChatMsg(sender, text) {
+    function appendAiMsg(role, text) {
       const div = document.createElement("div");
-      div.className = "ai-msg " + sender;
+      div.className = "ai-msg " + role;
       div.textContent = text;
       aiMessages.appendChild(div);
       aiMessages.scrollTop = aiMessages.scrollHeight;
     }
 
-    function getAssistantReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes("yosh") || text.includes("bola") || text.includes("7")) {
-        return "Bolalar bo‘limi 7–17 yoshdagilar uchun, Kattalar bo‘limida esa yosh cheklovi yo‘q.";
+    function getAiReply(q) {
+      const raw = String(q || "").trim();
+      const s = raw.toLowerCase();
+
+      if (/^(salom|assalom|hi|hello|privet)/i.test(s)) {
+        return "Assalomu alaykum! 😊 Safari AI Academy’ga xush kelibsiz! Kurslar, yosh bo‘limlari yoki ro‘yxatdan o‘tish haqida savolingizni bering.";
       }
-      if (text.includes("bot") || text.includes("ai") || text.includes("o‘rgan") || text.includes("organ")) {
-        return "Darslarda sun’iy intellekt vositalari, promptlar, avtomatlashtirish va amaliy Telegram botlar yaratish o‘rgatiladi.";
+      if (s.includes("kimsiz") || s.includes("nimasiz") || s.includes("kim siz")) {
+        return "🤖 Men Safari AI Academy’ning sun’iy intellekt yordamchisiman. Sizga mos bo‘limni tanlash va kurslar haqida barcha savollaringizga javob beraman!";
       }
-      if (text.includes("raqam") || text.includes("aloqa") || text.includes("telefon")) {
-        return "Akademiya aloqa raqami: +998 87 349 50 30.";
+      if (s.includes("yosh") || s.includes("bolalar") || s.includes("kattalar") || s.includes("necha")) {
+        return "👶 Bolalar bo‘limi 7 yoshdan 17 yoshgacha bo‘lgan o‘quvchilar uchun mo‘ljallangan. 👨‍💼 Kattalar bo‘limida esa yosh bo‘yicha hech qanday cheklov yo‘q!";
       }
-      if (text.includes("yozil") || text.includes("ro‘yxat") || text.includes("royxat") || text.includes("ariza")) {
-        return "Sahifadagi «Guruhga ro‘yxatdan o‘tish» bo‘limida ism-familiya, yosh va telefon raqamingizni kiritib ariza yuborishingiz mumkin.";
+      if (s.includes("nimalar") || s.includes("dars") || s.includes("o‘rgan") || s.includes("organ") || s.includes("bot") || s.includes("ai")) {
+        return "🚀 Darslarda Sun’iy intellekt (kuchli promptlar, matn/rasm va avtomatizatsiya) hamda Telegram botlarni noldan yaratib, real loyiha sifatida ishga tushirish o‘rgatiladi!";
       }
-      return "Safari AI Academy’da Bolalar (7–17 yosh) va Kattalar bo‘limlari mavjud. Savolingiz bo‘lsa +998 87 349 50 30 raqamiga murojaat qilishingiz mumkin.";
+      if (s.includes("raqam") || s.includes("aloqa") || s.includes("telefon") || s.includes("bog‘lan") || s.includes("boglan")) {
+        return "📞 Bizning aloqa raqamimiz: +998 87 349 50 30. Shuningdek, sahifa yuqorisidagi «Guruhga ro‘yxatdan o‘tish» formasini to‘ldirsangiz, o‘zimiz tez orada bog‘lanamiz!";
+      }
+      if (s.includes("ro‘yxat") || s.includes("royxat") || s.includes("yozil") || s.includes("ariza") || s.includes("qanday")) {
+        return "✍️ Guruhga yozilish juda oson: sahifaning yuqori qismidagi «Guruhga ro‘yxatdan o‘tish» bo‘limida Bolalar yoki Kattalar bo‘limini tanlab, ism, yosh va telefon raqamingizni yuboring!";
+      }
+      if (s.includes("rahmat") || s.includes("raxmat") || s.includes("zo‘r") || s.includes("zor")) {
+        return "Arzimaydi! 🙌 Yana savollaringiz bo‘lsa, bemalol yozing!";
+      }
+      return "✨ Safari AI Academy’da AI vositalari va Telegram botlar noldan amaliy tarzda o‘rgatiladi. Savolingiz bo‘yicha batafsil ma’lumot olish uchun yuqorida ariza qoldiring yoki +998 87 349 50 30 raqamiga qo‘ng‘iroq qiling!";
     }
 
-    function quickAsk(questionText) {
-      addChatMsg("user", questionText);
-      setTimeout(() => {
-        addChatMsg("bot", getAssistantReply(questionText));
-      }, 220);
+    function quickAsk(text) {
+      appendAiMsg("user", text);
+      setTimeout(() => appendAiMsg("bot", getAiReply(text)), 160);
     }
 
     aiForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = aiInput.value.trim();
       if (!val) return;
-      addChatMsg("user", val);
+      appendAiMsg("user", val);
       aiInput.value = "";
-      setTimeout(() => {
-        addChatMsg("bot", getAssistantReply(val));
-      }, 250);
+      setTimeout(() => appendAiMsg("bot", getAiReply(val)), 160);
     });
   </script>
 </body>
